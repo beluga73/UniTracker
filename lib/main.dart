@@ -1,8 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-void main() {
-  runApp(const MaterialApp(
-    title: 'UniTracker',
-    home: Scaffold(body: Center(child: Text('UniTracker'))),
-  ));
+import 'app.dart';
+import 'data/sqlite_store.dart';
+import 'state/app_state.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final state = AppState(await SqliteStore.open());
+  await state.load();
+  runApp(UniTrackerApp(state: state));
 }
