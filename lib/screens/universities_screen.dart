@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_state.dart';
+import 'form_screen.dart';
 
 class UniversitiesScreen extends StatelessWidget {
   const UniversitiesScreen({super.key, required this.state});
@@ -13,6 +14,15 @@ class UniversitiesScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: const Text('My Universities')),
+      floatingActionButton: FloatingActionButton(
+        tooltip: 'Add university',
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => FormScreen(state: state),
+          ),
+        ),
+        child: const Icon(Icons.add),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
