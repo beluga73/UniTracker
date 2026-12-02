@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../state/app_state.dart';
+import '../widgets/application_tile.dart';
 import 'form_screen.dart';
 
 class UniversitiesScreen extends StatelessWidget {
@@ -28,10 +29,7 @@ class UniversitiesScreen extends StatelessWidget {
         children: [
           if (visible.isEmpty) const Text('Nothing to show.'),
           for (final application in visible)
-            ListTile(
-              title: Text(application.university),
-              subtitle: Text(application.programme),
-            ),
+            ApplicationTile(state: state, application: application),
         ],
       ),
     );

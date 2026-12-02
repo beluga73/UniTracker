@@ -45,6 +45,22 @@ void main() {
     expect(find.text('Bocconi'), findsOneWidget);
   });
 
+  testWidgets('a university can be edited and deleted', (tester) async {
+    final state = await start(tester, [bocconi]);
+    await tap(tester, find.byIcon(Icons.school_outlined));
+    await tap(tester, find.text('Bocconi'));
+
+    await tap(tester, find.byTooltip('Edit'));
+    await tester.enterText(find.byKey(const Key('programme')), 'MSc Data');
+    await tap(tester, find.text('Save'));
+    expect(state.applications.single.programme, 'MSc Data');
+
+    await tap(tester, find.byTooltip('Delete'));
+    await tap(tester, find.text('Delete'));
+    expect(state.applications, isEmpty);
+    expect(find.text('Nothing to show.'), findsOneWidget);
+  });
+
   testWidgets('a missing name or programme saves nothing', (tester) async {
     final state = await start(tester);
     await tap(tester, find.byIcon(Icons.school_outlined));
