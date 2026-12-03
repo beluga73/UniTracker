@@ -83,4 +83,19 @@ void main() {
     expect(find.text('At most 100'), findsOneWidget);
     expect(state.applications, isEmpty);
   });
+
+  testWidgets('status can be changed and filtered by', (tester) async {
+    await start(tester, [
+      bocconi,
+      const Application(university: 'Delft', programme: 'MSc CS'),
+    ]);
+    await tap(tester, find.byIcon(Icons.school_outlined));
+    await tap(tester, find.text('Bocconi'));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Applied'));
+    await tap(tester, find.byType(BackButton));
+    await tap(tester, find.widgetWithText(ChoiceChip, 'Applied'));
+
+    expect(find.text('Bocconi'), findsOneWidget);
+    expect(find.text('Delft'), findsNothing);
+  });
 }
