@@ -4,6 +4,8 @@ import 'package:unitracker/models/application.dart';
 import 'package:unitracker/state/app_state.dart';
 
 void main() {
+  final today = DateTime(2026, 12, 7);
+
   Application make(
     String name, {
     ApplicationStatus status = ApplicationStatus.preparing,
@@ -16,6 +18,18 @@ void main() {
       deadline: deadline,
     );
   }
+
+  test('upcoming lists unsent future deadlines, soonest first', () async {
+    final state = AppState(MemoryStore());
+    await state.save(make('Later', deadline: DateTime(2027, 3, 1)));
+    await state.save(make('Sooner', deadline: DateTime(2027, 1, 1)));
+    await state.save(make('Past', deadline: DateTime(2026, 1, 1)));
+    await state.save(make('Sent',
+        status: ApplicationStatus.applied, deadline: DateTime(2027, 2, 1)));
+
+    expect(state.upcoming(today).map((a) => a.university),
+        ['Sooner', 'Later']);
+  });
 
   test('delete removes the application', () async {
     final state = AppState(MemoryStore());

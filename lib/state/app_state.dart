@@ -39,4 +39,14 @@ class AppState extends ChangeNotifier {
       count(ApplicationStatus.applied) +
       count(ApplicationStatus.accepted) +
       count(ApplicationStatus.rejected);
+
+  /// Deadlines still ahead for applications that have not been sent.
+  List<Application> upcoming(DateTime today) {
+    final result = _applications.where((a) {
+      final deadline = a.deadline;
+      return a.isUnsent && deadline != null && daysUntil(deadline, today) >= 0;
+    }).toList();
+    result.sort((a, b) => a.deadline!.compareTo(b.deadline!));
+    return result;
+  }
 }

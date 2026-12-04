@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/application.dart';
 import '../state/app_state.dart';
+import '../widgets/application_tile.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.state});
@@ -10,6 +11,9 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final today = DateTime.now();
+    final upcoming = state.upcoming(today);
+
     return Scaffold(
       appBar: AppBar(title: const Text('UniTracker')),
       body: ListView(
@@ -22,6 +26,17 @@ class HomeScreen extends StatelessWidget {
               _Counter('Accepted', state.count(ApplicationStatus.accepted)),
             ],
           ),
+          const SizedBox(height: 24),
+          Text('Upcoming deadlines',
+              style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          if (upcoming.isEmpty) const Text('No upcoming deadlines.'),
+          for (final application in upcoming.take(5))
+            ApplicationTile(
+              state: state,
+              application: application,
+              trailing: '${daysUntil(application.deadline!, today)} days',
+            ),
         ],
       ),
     );
