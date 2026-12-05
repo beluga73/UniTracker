@@ -36,6 +36,35 @@ class DetailsScreen extends StatelessWidget {
     await state.delete(applicationId);
   }
 
+  Future<void> _addDocument(
+      BuildContext context, Application application) async {
+    var name = '';
+    final added = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Add document'),
+        content: TextField(
+          autofocus: true,
+          onChanged: (value) => name = value,
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Add'),
+          ),
+        ],
+      ),
+    );
+    if (added != true || name.trim().isEmpty) return;
+    await state.save(application.copyWith(
+      documents: [...application.documents, DocumentItem(name.trim())],
+    ));
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -96,6 +125,29 @@ class DetailsScreen extends StatelessWidget {
                           state.save(application.copyWith(status: status)),
                     ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Documents: ${application.documentsReady} of '
+                '${application.documents.length} ready',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              LinearProgressIndicator(value: application.documentProgress),
+              for (var i = 0; i < application.documents.length; i++)
+                CheckboxListTile(
+                  title: Text(application.documents[i].name),
+                  value: application.documents[i].done,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  onChanged: (_) {
+                    final documents = [...application.documents];
+                    documents[i] = documents[i].toggled();
+                    state.save(application.copyWith(documents: documents));
+                  },
+                ),
+              TextButton.icon(
+                onPressed: () => _addDocument(context, application),
+                icon: const Icon(Icons.add),
+                label: const Text('Add document'),
               ),
             ],
           ),

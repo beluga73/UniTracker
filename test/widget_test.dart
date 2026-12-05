@@ -98,4 +98,14 @@ void main() {
     expect(find.text('Bocconi'), findsOneWidget);
     expect(find.text('Delft'), findsNothing);
   });
+
+  testWidgets('ticking a document updates the ready count', (tester) async {
+    final state = await start(tester, [bocconi]);
+    await tap(tester, find.byIcon(Icons.school_outlined));
+    await tap(tester, find.text('Bocconi'));
+    await tap(tester, find.text('Passport'));
+
+    expect(find.text('Documents: 1 of 8 ready'), findsOneWidget);
+    expect(state.applications.single.documentsReady, 1);
+  });
 }
