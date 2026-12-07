@@ -108,4 +108,19 @@ void main() {
     expect(find.text('Documents: 1 of 8 ready'), findsOneWidget);
     expect(state.applications.single.documentsReady, 1);
   });
+
+  testWidgets('the calendar marks days with a deadline', (tester) async {
+    final now = DateTime.now();
+    await start(tester, [
+      Application(
+        university: 'Bocconi',
+        programme: 'MSc Finance',
+        deadline: DateTime(now.year, now.month, 15),
+      ),
+    ]);
+    await tap(tester, find.byIcon(Icons.calendar_month_outlined));
+
+    expect(find.widgetWithText(CircleAvatar, '15'), findsOneWidget);
+    expect(find.byType(CircleAvatar), findsOneWidget);
+  });
 }
