@@ -68,6 +68,13 @@ class AppState extends ChangeNotifier {
       count(ApplicationStatus.accepted) +
       count(ApplicationStatus.rejected);
 
+  /// Share of positive decisions among received ones, or null if none yet.
+  double? get acceptanceRate {
+    final accepted = count(ApplicationStatus.accepted);
+    final decided = accepted + count(ApplicationStatus.rejected);
+    return decided == 0 ? null : accepted / decided;
+  }
+
   /// Deadlines still ahead for applications that have not been sent.
   List<Application> upcoming(DateTime today) {
     final result = _applications.where((a) {

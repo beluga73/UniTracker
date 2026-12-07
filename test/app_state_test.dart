@@ -31,6 +31,16 @@ void main() {
         ['Sooner', 'Later']);
   });
 
+  test('acceptance rate counts only received decisions', () async {
+    final state = AppState(MemoryStore());
+    await state.save(make('A'));
+    expect(state.acceptanceRate, isNull);
+
+    await state.save(make('B', status: ApplicationStatus.accepted));
+    await state.save(make('C', status: ApplicationStatus.rejected));
+    expect(state.acceptanceRate, 0.5);
+  });
+
   test('delete removes the application', () async {
     final state = AppState(MemoryStore());
     await state.save(make('A'));

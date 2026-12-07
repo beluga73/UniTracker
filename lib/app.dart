@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'screens/calendar_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/stats_screen.dart';
 import 'screens/universities_screen.dart';
 import 'state/app_state.dart';
 
@@ -42,7 +43,8 @@ class _ShellState extends State<_Shell> {
         builder: (context, _) => switch (_index) {
           0 => HomeScreen(state: widget.state),
           1 => UniversitiesScreen(state: widget.state),
-          _ => CalendarScreen(state: widget.state),
+          2 => CalendarScreen(state: widget.state),
+          _ => StatsScreen(state: widget.state),
         },
       ),
       bottomNavigationBar: NavigationBar(
@@ -55,6 +57,8 @@ class _ShellState extends State<_Shell> {
               icon: Icon(Icons.school_outlined), label: 'Universities'),
           NavigationDestination(
               icon: Icon(Icons.calendar_month_outlined), label: 'Calendar'),
+          NavigationDestination(
+              icon: Icon(Icons.bar_chart_outlined), label: 'Stats'),
         ],
       ),
     );
