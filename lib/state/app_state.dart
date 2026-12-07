@@ -1,18 +1,46 @@
 import 'package:flutter/foundation.dart';
 
+import '../data/reminders.dart';
 import '../data/store.dart';
 import '../models/application.dart';
+import '../models/reminder.dart';
 
 class AppState extends ChangeNotifier {
-  AppState(this._store);
+  AppState(this._store, {Reminders? reminders, DateTime Function()? now})
+      : _reminders = reminders,
+        _now = now ?? DateTime.now;
 
   final Store _store;
+  final Reminders? _reminders;
+  final DateTime Function() _now;
   List<Application> _applications = [];
+  Future<void> _scheduling = Future.value();
+
+  /// Completes when reminders match the latest data.
+  Future<void> get remindersScheduled => _scheduling;
+
   List<Application> get applications => List.unmodifiable(_applications);
 
   Future<void> load() async {
     _applications = await _store.loadAll();
     notifyListeners();
+    _scheduleReminders();
+  }
+
+  /// Runs in the background, one update at a time, so that saving never waits
+  /// for (or fails because of) notifications.
+  void _scheduleReminders() {
+    final reminders = _reminders;
+    if (reminders == null) return;
+    final wanted = remindersFor(_applications, _now());
+    _scheduling = _scheduling.then((_) async {
+      try {
+        await reminders.replaceAll(wanted);
+      } catch (error, stack) {
+        FlutterError.reportError(
+            FlutterErrorDetails(exception: error, stack: stack));
+      }
+    });
   }
 
   Future<void> save(Application application) async {
