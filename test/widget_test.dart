@@ -109,6 +109,19 @@ void main() {
     expect(state.applications.single.documentsReady, 1);
   });
 
+  testWidgets('one day left is written in the singular', (tester) async {
+    final now = DateTime.now();
+    await start(tester, [
+      Application(
+        university: 'Bocconi',
+        programme: 'MSc Finance',
+        deadline: DateTime(now.year, now.month, now.day + 1),
+      ),
+    ]);
+
+    expect(find.text('1 day'), findsOneWidget);
+  });
+
   testWidgets('the calendar marks days with a deadline', (tester) async {
     final now = DateTime.now();
     await start(tester, [

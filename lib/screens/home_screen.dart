@@ -35,13 +35,15 @@ class HomeScreen extends StatelessWidget {
             ApplicationTile(
               state: state,
               application: application,
-              trailing: '${daysUntil(application.deadline!, today)} days',
+              trailing: _daysLeft(daysUntil(application.deadline!, today)),
             ),
         ],
       ),
     );
   }
 }
+
+String _daysLeft(int days) => days == 1 ? '1 day' : '$days days';
 
 class _Counter extends StatelessWidget {
   const _Counter(this.label, this.value);
