@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/application.dart';
 import '../state/app_state.dart';
 import '../widgets/application_tile.dart';
+import '../widgets/colors.dart';
 import 'form_screen.dart';
 
 class UniversitiesScreen extends StatefulWidget {
@@ -63,6 +64,7 @@ class _UniversitiesScreenState extends State<UniversitiesScreen> {
               for (final status in ApplicationStatus.values)
                 ChoiceChip(
                   label: Text(status.label),
+                  selectedColor: statusColor(status).withValues(alpha: 0.25),
                   selected: _status == status,
                   onSelected: (_) => setState(() => _status = status),
                 ),

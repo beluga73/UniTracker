@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/application.dart';
 import '../state/app_state.dart';
+import '../widgets/colors.dart';
 import 'form_screen.dart';
 
 class DetailsScreen extends StatelessWidget {
@@ -74,6 +75,7 @@ class DetailsScreen extends StatelessWidget {
         if (application == null) return const Scaffold();
         final deadline = application.deadline;
         final tuition = application.tuition;
+        final color = universityColor(application);
 
         return Scaffold(
           appBar: AppBar(
@@ -98,20 +100,50 @@ class DetailsScreen extends StatelessWidget {
           body: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text(application.university,
-                  style: Theme.of(context).textTheme.headlineSmall),
-              Text([application.city, application.country]
-                  .where((part) => part.isNotEmpty)
-                  .join(', ')),
-              const SizedBox(height: 16),
-              _Row('Programme', application.programme),
-              _Row('Duration', application.duration),
-              _Row('Tuition', tuition == null ? '' : '€$tuition'),
-              _Row('Scholarship', '${application.scholarshipPercent}%'),
-              _Row('Final tuition',
-                  tuition == null ? '' : '€${application.finalTuition}'),
-              _Row('Deadline', deadline == null ? '' : formatDate(deadline)),
-              _Row('Website', application.website),
+              Card(
+                color: color,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(application.university,
+                          style: Theme.of(context)
+                              .textTheme
+                              .headlineSmall
+                              ?.copyWith(color: Colors.white)),
+                      Text(
+                        [application.city, application.country]
+                            .where((part) => part.isNotEmpty)
+                            .join(', '),
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    children: [
+                      _Row('Programme', application.programme),
+                      _Row('Duration', application.duration),
+                      _Row('Tuition', tuition == null ? '' : '€$tuition'),
+                      _Row('Scholarship',
+                          '${application.scholarshipPercent}%'),
+                      _Row(
+                          'Final tuition',
+                          tuition == null
+                              ? ''
+                              : '€${application.finalTuition}'),
+                      _Row('Deadline',
+                          deadline == null ? '' : formatDate(deadline)),
+                      _Row('Website', application.website),
+                    ],
+                  ),
+                ),
+              ),
               const SizedBox(height: 16),
               Text('Status', style: Theme.of(context).textTheme.titleMedium),
               Wrap(
@@ -120,6 +152,8 @@ class DetailsScreen extends StatelessWidget {
                   for (final status in ApplicationStatus.values)
                     ChoiceChip(
                       label: Text(status.label),
+                      selectedColor:
+                          statusColor(status).withValues(alpha: 0.25),
                       selected: application.status == status,
                       onSelected: (_) =>
                           state.save(application.copyWith(status: status)),
@@ -127,23 +161,70 @@ class DetailsScreen extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              Text(
-                'Documents: ${application.documentsReady} of '
-                '${application.documents.length} ready',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              LinearProgressIndicator(value: application.documentProgress),
-              for (var i = 0; i < application.documents.length; i++)
-                CheckboxListTile(
-                  title: Text(application.documents[i].name),
-                  value: application.documents[i].done,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  onChanged: (_) {
-                    final documents = [...application.documents];
-                    documents[i] = documents[i].toggled();
-                    state.save(application.copyWith(documents: documents));
-                  },
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              'Documents: ${application.documentsReady} of '
+                              '${application.documents.length} ready',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                          ),
+                          Text(
+                            '${(application.documentProgress * 100).round()}%',
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleLarge
+                                ?.copyWith(color: color),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      LinearProgressIndicator(
+                        value: application.documentProgress,
+                        color: color,
+                        backgroundColor: color.withValues(alpha: 0.15),
+                        minHeight: 8,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    ],
+                  ),
                 ),
+              ),
+              Card(
+                child: Column(
+                  children: [
+                    for (var i = 0; i < application.documents.length; i++)
+                      CheckboxListTile(
+                        title: Text(
+                          application.documents[i].name,
+                          style: application.documents[i].done
+                              ? const TextStyle(
+                                  decoration: TextDecoration.lineThrough,
+                                  color: Colors.grey,
+                                )
+                              : null,
+                        ),
+                        value: application.documents[i].done,
+                        activeColor: color,
+                        checkboxShape: const CircleBorder(),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        onChanged: (_) {
+                          final documents = [...application.documents];
+                          documents[i] = documents[i].toggled();
+                          state.save(
+                              application.copyWith(documents: documents));
+                        },
+                      ),
+                  ],
+                ),
+              ),
               TextButton.icon(
                 onPressed: () => _addDocument(context, application),
                 icon: const Icon(Icons.add),

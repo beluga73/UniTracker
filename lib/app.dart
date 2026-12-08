@@ -17,6 +17,12 @@ class UniTrackerApp extends StatelessWidget {
       title: 'UniTracker',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F55AD)),
+        scaffoldBackgroundColor: const Color(0xFFF1F4FA),
+        appBarTheme: const AppBarThemeData(
+          backgroundColor: Color(0xFFF1F4FA),
+          foregroundColor: Color(0xFF222B4A),
+        ),
+        cardTheme: const CardThemeData(color: Colors.white, elevation: 0),
       ),
       home: _Shell(state: state),
     );
