@@ -46,16 +46,6 @@ Based on the identified problems, UniTracker should:
 - Allow users to monitor application progress.
 - Provide access to locally stored application data.
 
-## Communication and Validation Log
-
-| Activity | Date / Period | Status |
-|---|---|---|
-| Informal discovery conversations | Exact dates not recorded | Completed |
-| Documentation of discovery findings | 8 December 2026 | Completed |
-| Product Card confirmation | Pending | Planned |
-| First Slice review | Pending | Not documented |
-| Usability testing | Pending | Planned |
-| Final product review | Pending | Planned |
 
 ## Related Documents
 
@@ -63,4 +53,3 @@ Based on the identified problems, UniTracker should:
 - [Sprint Plan](sprints.md)
 - [Acceptance Criteria](../ACCEPTANCE.md)
 
-Last updated: 2026-12-08.
