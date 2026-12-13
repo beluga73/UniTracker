@@ -152,28 +152,35 @@ checklists are stored locally.
 
 ## Mock-ups and Usability Test
 
-Main user flow:
+### Implemented UI Screenshots
 
-Home → Universities → Application Form →
+The following screenshots demonstrate the implemented
+UniTracker interface running on an iOS simulator
+with sample application data.
+
+| Home | Universities | Add Application |
+|:---:|:---:|:---:|
+| <img src="screenshots/home.png" width="220"> | <img src="screenshots/universities.png" width="220"> | <img src="screenshots/add-application.png" width="220"> |
+| US-02, US-06 | US-02, US-03 | US-01 |
+
+| Application Details | Calendar | Statistics |
+|:---:|:---:|:---:|
+| <img src="screenshots/application-details.png" width="220"> | <img src="screenshots/calendar.png" width="220"> | <img src="screenshots/statistics.png" width="220"> |
+| US-04, US-05 | US-07 | US-09 |
+
+### Main User Flow
+
+Home → Universities → Add Application →
 Application Details.
 
-Screen references are pending.
+### Usability Test
 
-A usability test with five prospective students is
-planned. No completed usability test results are
-currently available.
+- Participants: five prospective university students.
+- Tasks: create an application, set a deadline,
+  update its status and complete a document checklist.
+- Success criterion: at least three out of five
+  participants prefer UniTracker over their existing
+  application management method.
+- Status: pending.
 
 [Validation Plan](discovery/assumptions.md)
-
-## Risks and Challenges
-
-| Risk | Likelihood | Impact | Mitigation and Verification |
-|---|---|---|---|
-| Low user adoption | M | H | Validate with five prospective users. |
-| Loss of local data | M | H | Verify data persistence. |
-| Notification failures | M | H | Test reminders on physical devices. |
-| Platform-specific issues | M | H | Test on Android and iOS. |
-| Incomplete accessibility | M | M | Verify text scaling, contrast and screen reader support. |
-| Incomplete course requirements | H | H | Obtain lecturer feedback. |
-
-Document revision: 2026-12-12.
