@@ -18,7 +18,8 @@ applicant and internal client representative.
 
 Discovery is based on informal conversations with
 three potential users. Exact meeting dates were not
-recorded. Feedback is planned for sprint reviews.
+recorded. Feedback is planned for sprint reviews. The internal client representative bases product
+feedback on the documented interview findings.
 
 [Client Log](client-log.md)
 
@@ -148,6 +149,10 @@ checklists are stored locally.
   and accessible controls should be verified.
 - [ ] AI features — no user-facing AI functionality.
 
+Accessibility verification will focus on text scaling,
+colour contrast, screen reader labels and sufficiently
+large touch targets.
+
 [Data Inventory](data-inventory.md)
 
 ## Mock-ups and Usability Test
@@ -184,3 +189,17 @@ Application Details.
 - Status: pending.
 
 [Validation Plan](discovery/assumptions.md)
+
+## Risks and Challenges
+
+| Risk | Likelihood | Impact | Mitigation and Verification |
+|---|---|---|---|
+| Low user adoption | M | H | Validate with five prospective users. |
+| Loss of local data | M | H | Verify data persistence after restarting the app. |
+| Notification failures | M | H | Test scheduled reminders on physical devices. |
+| Platform-specific issues | M | H | Test on Android and iOS. |
+| Incomplete accessibility | M | M | Verify text scaling, contrast and screen reader support. |
+| First slice exceeds estimated effort | M | M | Compare actual effort with the PERT estimate and prioritise core stories. |
+| Incomplete course requirements | H | H | Obtain lecturer feedback. |
+
+Document revision: 2026-12-13.
